@@ -60,7 +60,7 @@
         }
 
         .title-area h1 {
-            font-size: 1.3rem;
+            font-size: 1.35rem;
             letter-spacing: 0.5px;
             background: linear-gradient(90deg, #38bdf8, #818cf8);
             -webkit-background-clip: text;
@@ -145,7 +145,7 @@
         /* Grid Cue Cards */
         .grid-container {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
             gap: 16px;
             width: 100%;
             max-width: 1240px;
@@ -155,7 +155,7 @@
             background-color: var(--bg-card);
             border: 2px solid var(--border-subtle);
             border-radius: 14px;
-            padding: 15px;
+            padding: 16px;
             cursor: pointer;
             text-align: left;
             color: var(--text-main);
@@ -174,16 +174,15 @@
             transform: translateY(-2px);
         }
 
-        /* Kartu Khusus Audio MP3 */
-        .cue-card.is-music {
+        /* Kartu Khusus Drama / Teatrikal */
+        .cue-card.is-drama {
             border-left: 5px solid var(--accent-purple);
             background: linear-gradient(145deg, #1e1b4b, #182234);
         }
 
-        /* Kartu Live / Tanpa Audio MP3 */
-        .cue-card.is-live {
-            border-left: 5px solid #64748b;
-            background: linear-gradient(145deg, #131c2e, #0f172a);
+        /* Kartu Khusus Musik / Tari / Lagu */
+        .cue-card.is-music {
+            border-left: 5px solid var(--accent-blue);
         }
 
         /* Antrean Berikutnya */
@@ -193,20 +192,20 @@
         }
 
         .cue-card.up-next::after {
-            content: "NEXT";
+            content: "UP NEXT";
             position: absolute;
-            bottom: 42px;
-            right: 12px;
+            bottom: 44px;
+            right: 14px;
             background: var(--accent-amber);
             color: #090d16;
             font-size: 0.65rem;
             font-weight: 900;
-            padding: 2px 6px;
+            padding: 2px 7px;
             border-radius: 4px;
             letter-spacing: 0.5px;
         }
 
-        /* Sedang Berjalan / Diputar */
+        /* Sedang Diputar */
         .cue-card.active {
             background: linear-gradient(145deg, #064e3b, #065f46);
             border-color: var(--accent-emerald);
@@ -214,9 +213,23 @@
             transform: scale(1.01);
         }
 
+        .cue-card.active::after {
+            content: "ACTIVE";
+            position: absolute;
+            bottom: 44px;
+            right: 14px;
+            background: var(--accent-emerald);
+            color: #022c22;
+            font-size: 0.65rem;
+            font-weight: 900;
+            padding: 2px 7px;
+            border-radius: 4px;
+            letter-spacing: 0.5px;
+        }
+
         /* Sudah Selesai */
         .cue-card.played {
-            opacity: 0.48;
+            opacity: 0.5;
             border-color: #1e293b;
         }
 
@@ -228,7 +241,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 8px;
+            margin-bottom: 10px;
             gap: 8px;
         }
 
@@ -241,48 +254,30 @@
             font-size: 0.8rem;
         }
 
-        .is-music .cue-number {
+        .is-drama .cue-number {
             background: var(--accent-purple);
             color: white;
         }
 
-        .is-live .cue-number {
-            background: #475569;
-            color: #f8fafc;
-        }
-
-        .scene-tag {
-            font-size: 0.7rem;
-            background: rgba(15, 23, 42, 0.7);
+        .duration-tag {
+            font-size: 0.72rem;
+            background: rgba(15, 23, 42, 0.75);
             color: var(--accent-amber);
             padding: 3px 8px;
             border-radius: 6px;
-            font-weight: 600;
-            border: 1px solid rgba(251, 191, 36, 0.2);
-        }
-
-        .is-live .scene-tag {
-            color: #cbd5e1;
-            border-color: rgba(148, 163, 184, 0.25);
-        }
-
-        .character-name {
             font-weight: 700;
-            font-size: 0.98rem;
-            color: #93c5fd;
-            margin-bottom: 5px;
+            border: 1px solid rgba(251, 191, 36, 0.25);
         }
 
-        .is-music .character-name {
-            color: #d8b4fe;
+        .perform-title {
+            font-weight: 700;
+            font-size: 1.02rem;
+            color: #f8fafc;
+            margin-bottom: 4px;
         }
 
-        .is-live .character-name {
-            color: #e2e8f0;
-        }
-
-        .cue-quote {
-            font-size: 0.83rem;
+        .perform-desc {
+            font-size: 0.84rem;
             color: #cbd5e1;
             line-height: 1.4;
         }
@@ -291,10 +286,10 @@
             display: flex;
             flex-direction: column;
             gap: 4px;
-            margin-top: 12px;
+            margin-top: 14px;
             padding-top: 8px;
             border-top: 1px solid rgba(255, 255, 255, 0.08);
-            font-size: 0.72rem;
+            font-size: 0.73rem;
             color: var(--text-muted);
             word-break: break-all;
         }
@@ -320,15 +315,15 @@
     <header>
         <div class="title-area">
             <h1>🎪 PANEL OPERATOR PENSI</h1>
-            <small>Tekan <span class="kbd">→</span> untuk Next Cue | Tekan <span class="kbd">SPASI</span> untuk Stop Darurat</small>
+            <small>Tekan <span class="kbd">→</span> untuk Next Cue | Tekan <span class="kbd">SPASI</span> untuk Stop All</small>
         </div>
         <div class="master-controls">
             <div class="vol-box">
-                <label for="masterVol">🔊 Vol</label>
-                <input type="range" id="masterVol" min="0" max="1" step="0.05" value="1" style="width: 85px;">
+                <label for="masterVol">🔊 Master Volume</label>
+                <input type="range" id="masterVol" min="0" max="1" step="0.05" value="1" style="width: 95px;">
             </div>
             <button class="btn-next" onclick="playNextCue()">▶ NEXT CUE (→)</button>
-            <button class="btn-stop-all" onclick="stopAllAudio()">⏹ STOP (Spasi)</button>
+            <button class="btn-stop-all" onclick="stopAllAudio()">⏹ STOP ALL (Spasi)</button>
         </div>
     </header>
 
@@ -336,27 +331,17 @@
 
     <script>
         const cues = [
-            { id: 1, file: null, type: 'live', tag: 'Seremonial', title: 'Pembuka oleh MC', note: 'Mic MC aktif — pembukaan acara pensi' },
-            { id: 2, file: 'Indonesia raya.mp3', type: 'music', tag: 'Audio • 01:58', title: 'Indonesia Raya', note: 'Seluruh peserta & hadirin berdiri' },
-            { id: 3, file: null, type: 'live', tag: 'Seremonial', title: 'Pembacaan Ayat Suci Al-Qur'an', note: 'Mic podium / tilawah standby' },
-            { id: 4, file: null, type: 'live', tag: 'Seremonial', title: 'Sambutan Wali Kelas', note: 'Mic sambutan wali kelas' },
-            { id: 5, file: 'tari ondel ondel.mp3', type: 'music', tag: 'Audio • 02:51', title: 'Tari 1 (Ondel-Ondel)', note: 'Penampilan tari pembuka' },
-            { id: 6, file: null, type: 'live', tag: 'Penampilan Live', title: 'Silat', note: 'Atraksi pencak silat' },
-            { id: 7, file: null, type: 'live', tag: 'Penampilan Live', title: 'Musikalisasi Puisi', note: 'Standby mic puisi & instrumen live' },
-            { id: 8, file: 'cinta dan rahasia (duet bunga Vika).mp3', type: 'music', tag: 'Audio • 04:26', title: 'Duet Cinta Rahasia (Bunga & Vika)', note: '2 mic vokal aktif' },
-            { id: 9, file: 'duet saat itu.mp3', type: 'music', tag: 'Audio • 03:03', title: 'Duet Saat Itu', note: '2 mic vokal aktif' },
-            { id: 10, file: 'payung fantasi.mp3', type: 'music', tag: 'Audio • 02:09', title: 'Tari Payung Fantasi', note: 'Properti payung siap di panggung' },
-            { id: 11, file: 'drama musikal Upin ipin.mp3', type: 'music', tag: 'Audio • 05:08', title: 'Drama Musikal Kelulusan Upin Ipin', note: 'Playback penuh drama musikal' },
-            { id: 12, file: 'waktu yang bersalah.mp3', type: 'music', tag: 'Audio • 05:39', title: 'Duet Waktu Yang Bersalah', note: '2 mic vokal aktif' },
-            { id: 13, file: null, type: 'live', tag: 'Komedi Live', title: 'Ngabodor', note: 'Mic panggung stand-up / bodor' },
-            { id: 14, file: null, type: 'live', tag: 'Instrumen Live', title: 'Recorder Duet', note: 'Mic kondensor / instrumen tiup' },
-            { id: 15, file: null, type: 'live', tag: 'Live Band', title: 'Band Dani (Live)', note: 'Cek jalur gitar, bass, drum & vokal' },
-            { id: 16, file: 'kale solo.mp3', type: 'music', tag: 'Audio • 03:41', title: 'Kale Solo', note: '1 mic vokal solo aktif' },
-            { id: 17, file: 'drama preman.mp3', type: 'music', tag: 'Audio • 01:04', title: 'Drama Preman', note: 'Audio backsound / dubbing adegan' },
-            { id: 18, file: null, type: 'live', tag: 'Live Band', title: 'Band Bima (Live)', note: 'Cek jalur instrumen & vokal' },
-            { id: 19, file: null, type: 'live', tag: 'Penampilan Live', title: 'Drama Musikal 9B (Live)', note: 'Seluruh mic drama / wireless standby' },
-            { id: 20, file: null, type: 'live', tag: 'Seremonial', title: 'Penutup', note: 'Closing oleh MC' },
-            { id: 21, file: null, type: 'live', tag: 'Closing', title: 'Balik ke Indah', note: 'Penutup akhir acara / bubaran' }
+            { id: 1, file: 'Indonesia raya.mp3', type: 'drama', duration: '01:04', title: 'Indonesia Raya', desc: 'Indonesia' },
+            { id: 2, file: 'tari ondel ondel.mp3', type: 'music', duration: '02:09', title: 'Tari Ondel Ondel', desc: 'Tarian / Musik Tradisional' },
+            { id: 3, file: 'Kendang pencak.mp3', type: 'music', duration: '02:51', title: 'silat', desc: 'Penampilan silat' },
+            { id: 4, file: 'dramus puisi.mp3', type: 'music', duration: '01:58', title: 'puisi sorai', desc: 'drama' },
+            { id: 5, file: 'cinta dan rahasia (duet bunga Vika).mp3', type: 'music', duration: '04:26', title: 'Cinta dan Rahasia', desc: 'Duet Bunga & Vika' },
+            { id: 6, file: 'duet saat itu.mp3', type: 'drama', duration: '05:08', title: 'duet saat itu', desc: 'duet' },
+            { id: 7, file: 'payung fantasi.mp3', type: 'music', duration: '03:41', title: 'tari payunh', desc: 'tari' },
+            { id: 8, file: 'drama musikal Upin ipin.mp3', type: 'music', duration: '03:03', title: 'dramus', desc: 'dramus' },
+            { id: 9, file: 'waktu yang bersalah.mp3', type: 'music', duration: '05:39', title: 'Waktu Yang Bersalah', desc: 'Penampilan Musik / Vokal' },
+            { id: 10, file: 'kale solo.mp3', type: 'music', duration: '04:26', title: 'kale and the gang', desc: 'kle' },
+          { id: 11, file: 'drama preman.mp3', type: 'music', duration: '04:26', title: 'drama indociar', desc: 'drama' }
         ];
 
         const audioElements = [];
@@ -365,54 +350,50 @@
         let nextIndex = 0;
 
         cues.forEach((cue, index) => {
-            if (cue.file) {
-                const audio = new Audio(encodeURI(cue.file));
-                audioElements[index] = audio;
-
-                audio.ontimeupdate = () => {
-                    if (audio.duration) {
-                        const pct = (audio.currentTime / audio.duration) * 100;
-                        document.getElementById(`prog-${index}`).style.width = pct + '%';
-                    }
-                };
-
-                audio.onended = () => {
-                    const card = document.getElementById(`card-${index}`);
-                    card.classList.remove('active');
-                    card.classList.add('played');
-                    document.getElementById(`status-${index}`).innerHTML = '<b>✔ Selesai</b>';
-                    document.getElementById(`prog-${index}`).style.width = '0%';
-                };
-            } else {
-                audioElements[index] = null;
-            }
+            const audio = new Audio(encodeURI(cue.file));
+            audioElements[index] = audio;
 
             const card = document.createElement('button');
-            card.className = `cue-card ${cue.file ? 'is-music' : 'is-live'}`;
+            card.className = `cue-card ${cue.type === 'drama' ? 'is-drama' : 'is-music'}`;
             if (index === 0) card.classList.add('up-next');
             card.id = `card-${index}`;
             card.onclick = () => toggleCue(index);
 
-            const icon = cue.file ? '🎵' : '🎤';
-            const footerFile = cue.file ? `📁 ${cue.file}` : '⚡ LIVE STAGE (Klik untuk tandai aktif/selesai)';
+            const icon = cue.type === 'drama' ? '🎭' : '🎵';
 
             card.innerHTML = `
                 <div>
                     <div class="cue-header">
-                        <span class="cue-number">URUTAN #${cue.id}</span>
-                        <span class="scene-tag">${cue.tag}</span>
+                        <span class="cue-number">CUE #${cue.id}</span>
+                        <span class="duration-tag">⏱ ${cue.duration}</span>
                     </div>
-                    <div class="character-name">${icon} ${cue.title}</div>
-                    <div class="cue-quote">${cue.note}</div>
+                    <div class="perform-title">${icon} ${cue.title}</div>
+                    <div class="perform-desc">${cue.desc}</div>
                 </div>
                 <div class="cue-footer">
-                    <span id="status-${index}"><b>${cue.file ? 'Siap diputar' : 'Standby Live'}</b></span>
-                    <span>${footerFile}</span>
+                    <span id="status-${index}"><b>Siap diputar</b></span>
+                    <span>📁 ${cue.file}</span>
                 </div>
                 <div class="progress-bar" id="prog-${index}"></div>
             `;
 
             board.appendChild(card);
+
+            // Update progress bar berjalan
+            audio.ontimeupdate = () => {
+                if (audio.duration) {
+                    const pct = (audio.currentTime / audio.duration) * 100;
+                    document.getElementById(`prog-${index}`).style.width = pct + '%';
+                }
+            };
+
+            // Saat audio selesai
+            audio.onended = () => {
+                card.classList.remove('active');
+                card.classList.add('played');
+                document.getElementById(`status-${index}`).innerHTML = '<b>✔ Selesai</b>';
+                document.getElementById(`prog-${index}`).style.width = '0%';
+            };
         });
 
         function updateNextHighlight(currentIndex) {
@@ -426,28 +407,10 @@
         }
 
         function toggleCue(index) {
-            const cue = cues[index];
             const audio = audioElements[index];
             const card = document.getElementById(`card-${index}`);
             const status = document.getElementById(`status-${index}`);
 
-            // Jika item tidak punya file MP3 (Live Stage)
-            if (!audio) {
-                if (card.classList.contains('active')) {
-                    card.classList.remove('active');
-                    card.classList.add('played');
-                    status.innerHTML = '<b>✔ Selesai</b>';
-                } else {
-                    stopAllAudio();
-                    card.classList.remove('played');
-                    card.classList.add('active');
-                    status.innerHTML = '<b>🔴 SEDANG TAMPIL (LIVE)...</b>';
-                    updateNextHighlight(index);
-                }
-                return;
-            }
-
-            // Jika item punya file MP3
             if (!audio.paused) {
                 audio.pause();
                 audio.currentTime = 0;
@@ -461,12 +424,11 @@
 
             audio.volume = volControl.value;
             audio.play().then(() => {
-                card.classList.remove('played');
                 card.classList.add('active');
-                status.innerHTML = '<b>▶ SEDANG BUNYI...</b>';
+                status.innerHTML = '<b>▶ SEDANG DIPUTAR...</b>';
                 updateNextHighlight(index);
-            }).catch(() => {
-                alert(`Gagal memutar "${cue.file}". Pastikan file berada di folder yang sama persis dengan file HTML ini.`);
+            }).catch(err => {
+                alert(`Gagal memutar "${cues[index].file}". Pastikan nama file dan ekstensinya (.mp3) sama persis serta berada dalam satu folder dengan file HTML ini.`);
             });
         }
 
@@ -477,35 +439,23 @@
         }
 
         function stopAllAudio() {
-            cues.forEach((cue, index) => {
-                const audio = audioElements[index];
-                const card = document.getElementById(`card-${index}`);
-                const status = document.getElementById(`status-${index}`);
-
-                if (audio && !audio.paused) {
+            audioElements.forEach((audio, index) => {
+                if (!audio.paused) {
                     audio.pause();
                     audio.currentTime = 0;
                 }
-
-                if (card.classList.contains('active')) {
-                    card.classList.remove('active');
-                    if (!cue.file) {
-                        card.classList.add('played');
-                        status.innerHTML = '<b>✔ Selesai</b>';
-                    } else if (!card.classList.contains('played')) {
-                        status.innerHTML = '<b>Siap diputar</b>';
-                    }
-                } else if (!card.classList.contains('played')) {
-                    status.innerHTML = `<b>${cue.file ? 'Siap diputar' : 'Standby Live'}</b>`;
-                }
-
+                const card = document.getElementById(`card-${index}`);
+                card.classList.remove('active');
                 document.getElementById(`prog-${index}`).style.width = '0%';
+                if (!card.classList.contains('played')) {
+                    document.getElementById(`status-${index}`).innerHTML = '<b>Siap diputar</b>';
+                }
             });
         }
 
         volControl.addEventListener('input', (e) => {
             audioElements.forEach(audio => {
-                if (audio) audio.volume = e.target.value;
+                audio.volume = e.target.value;
             });
         });
 
